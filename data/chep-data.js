@@ -1,6 +1,6 @@
-/* Datos de la app CHEP. Generado por herramientas\convertir-chep.ps1 el 2026-12-10T21:14:02. No editar a mano. */
-window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\CHEP ; F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\MRNT-P","docs":[
-{"code":"CHEP-CIB","file":"CHEP-CIB.docx","modified":"2026-12-03T16:33:30","hash":"779e59b7e508","blocks":[
+/* Datos de la app CHEP. Generado por herramientas\convertir-chep.ps1 el 2026-12-10T21:35:17. No editar a mano. */
+window.CHEP_DATA = {"generated":"2026-12-10T21:35:17","source":"F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\CHEP ; F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\MRNT-P","docs":[
+{"code":"CHEP-CIB","file":"CHEP-CIB.docx","modified":"2026-12-10T21:33:39","hash":"c7738535c5e9","blocks":[
 {"t":"p","x":"**CHEP-CIB**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
 {"t":"p","x":"**CIBERSEGURIDAD**","j":"c","c":"2B6F9F","z":48},
@@ -470,7 +470,7 @@ window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROT
 {"t":"p","x":"**Responsable que aprueba: **______________________________________________________"},
 {"t":"p","x":"**Fecha: **______________________________________________________"}
 ]},
-{"code":"CHEP-IA","file":"CHEP-IA.docx","modified":"2026-12-09T21:08:12","hash":"11269a45eb19","blocks":[
+{"code":"CHEP-IA","file":"CHEP-IA.docx","modified":"2026-12-10T21:33:39","hash":"83186f70c07c","blocks":[
 {"t":"p","x":"**CHEP-IA**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
 {"t":"p","x":"**INTELIGENCIA ARTIFICIAL**","j":"c","c":"2B6F9F","z":48},
@@ -759,7 +759,7 @@ window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROT
 {"t":"p","x":"**Responsable que aprueba: **______________________________________________________"},
 {"t":"p","x":"**Fecha: **______________________________________________________"}
 ]},
-{"code":"CHEP-ALA","file":"CHEP-ALA.docx","modified":"2026-12-09T21:08:13","hash":"da9787fa04a4","blocks":[
+{"code":"CHEP-ALA","file":"CHEP-ALA.docx","modified":"2026-12-10T21:33:39","hash":"a9e156985d49","blocks":[
 {"t":"p","x":"**CHEP-ALA**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
 {"t":"p","x":"**ALARMAS Y DETECCIÓN**","j":"c","c":"2B6F9F","z":48},
@@ -1233,7 +1233,7 @@ window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROT
 {"t":"p","x":"**Responsable que aprueba: **______________________________________________________"},
 {"t":"p","x":"**Fecha: **______________________________________________________"}
 ]},
-{"code":"CHEP-ACC","file":"CHEP-ACC.docx","modified":"2026-12-06T13:03:21","hash":"b4fbe8510343","blocks":[
+{"code":"CHEP-ACC","file":"CHEP-ACC.docx","modified":"2026-12-10T21:33:39","hash":"8b51232fb43c","blocks":[
 {"t":"p","x":"**CHEP-ACC**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
 {"t":"p","x":"**CONTROL DE ACCESOS**","j":"c","c":"2B6F9F","z":48},
@@ -1736,7 +1736,7 @@ window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROT
 {"t":"p","x":"**Responsable que aprueba: **______________________________________________________"},
 {"t":"p","x":"**Fecha: **______________________________________________________"}
 ]},
-{"code":"CHEP-VID","file":"CHEP-VID.docx","modified":"2026-12-09T21:08:13","hash":"71c188c28ef6","blocks":[
+{"code":"CHEP-VID","file":"CHEP-VID.docx","modified":"2026-12-10T21:33:39","hash":"91fed30b76d1","blocks":[
 {"t":"p","x":"**CHEP-VID**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
 {"t":"p","x":"**VIDEOVIGILANCIA**","j":"c","c":"2B6F9F","z":48},
@@ -2221,7 +2221,7 @@ window.CHEP_DATA = {"generated":"2026-12-10T21:14:02","source":"F:\\SPECIAL PROT
 {"t":"p","x":"**Responsable que aprueba: **______________________________________________________"},
 {"t":"p","x":"**Fecha: **______________________________________________________"}
 ]},
-{"code":"MRNT-P","file":"MRNT-P.docx","modified":"2026-12-09T21:08:13","hash":"11487412489c","blocks":[
+{"code":"MRNT-P","file":"MRNT-P.docx","modified":"2026-12-10T21:33:39","hash":"0e6226952656","blocks":[
 {"t":"title","x":"MRNT-P"},
 {"t":"p","x":"Matriz de Referencia Normativa y Técnica para Protección"},
 {"t":"p","x":"Uruguay · versión 0.3 (mínima), 9 de diciembre de 2026"},

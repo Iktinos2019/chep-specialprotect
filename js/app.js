@@ -197,6 +197,15 @@
     ]);
   }
 
+  /** Los tres QR de derechos de autor, como en la portada de los documentos. */
+  function qrRow() {
+    var imgs = U.el('div', { class: 'qr-imgs' });
+    [1, 2, 3].forEach(function (n) {
+      imgs.appendChild(U.el('img', { src: 'img/qr' + n + '.png', alt: 'QR de derechos de autor ' + n, width: '177', height: '187', loading: 'lazy' }));
+    });
+    return U.el('div', { class: 'qr-row' }, [U.el('span', { class: 'qr-cap', text: 'Derechos de autor' }), imgs]);
+  }
+
   function statusChip(rec) {
     var fin = rec.status === 'finalizado';
     return U.el('span', { class: 'st ' + (fin ? 'fin' : 'bor'), text: fin ? 'Finalizado' : 'Borrador' });
@@ -307,6 +316,7 @@
       var gc = U.el('div', { class: 'cards' });
       guias.forEach(function (g) { gc.appendChild(guideCard(g)); });
       page.appendChild(gc);
+      page.appendChild(qrRow());
     }
     var refs = M.docs.filter(function (d) { return d.isRef; });
     if (refs.length) {
@@ -354,7 +364,8 @@
       U.el('h1', { text: doc.area }),
       doc.subtitle ? U.el('p', { class: 'doc-head-sub', text: doc.subtitle }) : null,
       doc.finalidad ? U.el('div', { class: 'note info' }, U.rich(doc.finalidad, true)) : null,
-      doc.revision ? U.el('p', { class: 'muted small', text: doc.revision }) : null
+      doc.revision ? U.el('p', { class: 'muted small', text: doc.revision }) : null,
+      qrRow()
     ]));
 
     if (doc.isRef) {
@@ -1386,6 +1397,7 @@
     M.docs.forEach(function (d) {
       vt.appendChild(U.el('div', { class: 'ver-i' }, [U.el('b', { text: d.code }), U.el('span', { text: (d.revision ? d.revision + ' · ' : '') + 'archivo del ' + U.fmtDateTime(d.modified) })]));
     });
+    about.appendChild(qrRow());
     guideList().forEach(function (g) {
       vt.appendChild(U.el('div', { class: 'ver-i' }, [U.el('b', { text: g.code }), U.el('span', { text: 'archivo del ' + U.fmtDateTime(g.modified) })]));
     });
