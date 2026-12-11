@@ -1,5 +1,5 @@
-/* Datos de la app CHEP. Generado por herramientas\convertir-chep.ps1 el 2026-12-10T22:27:58. No editar a mano. */
-window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\CHEP ; F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\MRNT-P","docs":[
+/* Datos de la app CHEP. Generado por herramientas\convertir-chep.ps1 el 2026-12-10T22:42:46. No editar a mano. */
+window.CHEP_DATA = {"generated":"2026-12-10T22:42:46","source":"F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\CHEP ; F:\\SPECIAL PROTECT\\Curso\\MATERIA 5\\MRNT-P","docs":[
 {"code":"CHEP-CIB","file":"CHEP-CIB.docx","modified":"2026-12-10T21:33:39","hash":"c7738535c5e9","blocks":[
 {"t":"p","x":"**CHEP-CIB**","j":"c","c":"17324D","z":68},
 {"t":"p","x":"**Caja de Herramientas del Encargado de Protección**","j":"c","c":"1F2933","z":40},
@@ -2252,9 +2252,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"li","x":"Ley 20.212: se verificaron los artículos 78 a 80; los artículos 81 a 84 se citan por el alcance del Decreto 66/025."},
 {"t":"li","x":"Esta versión reúne las referencias ya verificadas para las unidades 1 a 3 de la Materia 5. No incluye comunicaciones por radio ni drones (unidad 4)."}
 ]},
-{"code":"GP-01","file":"GP-01 UD1 - Guía práctica de energía y respaldo - Continuidad, UPS y protección contra sobretensiones.docx","modified":"2026-12-10T21:48:25","hash":"404dd6f45741","blocks":[
+{"code":"GP-01","file":"GP-01 UD1 - Guía práctica de energía y respaldo - Continuidad, UPS y protección contra sobretensiones.docx","modified":"2026-12-10T22:42:05","hash":"482c3d3bf4d4","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidades Didácticas 1 y 3 · Energía y respaldo**","j":"c","c":"C55A11","z":28},
@@ -2427,9 +2427,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-02","file":"GP-02 UD1 - Guía práctica de redes y conectividad - Requisitos, medios, segmentación y continuidad.docx","modified":"2026-12-10T21:48:25","hash":"3cd02b4192af","blocks":[
+{"code":"GP-02","file":"GP-02 UD1 - Guía práctica de redes y conectividad - Requisitos, medios, segmentación y continuidad.docx","modified":"2026-12-10T22:42:05","hash":"befb1cf7a8c9","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidades Didácticas 1 y 2 · Redes y conectividad**","j":"c","c":"C55A11","z":28},
@@ -2609,9 +2609,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-03","file":"GP-03 UD2 - Guía práctica de ciberseguridad de los sistemas de protección - Equipos conectados, accesos e incidentes.docx","modified":"2026-12-10T21:48:25","hash":"dd5adab86fdd","blocks":[
+{"code":"GP-03","file":"GP-03 UD2 - Guía práctica de ciberseguridad de los sistemas de protección - Equipos conectados, accesos e incidentes.docx","modified":"2026-12-10T22:42:06","hash":"bb31f4470414","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidad Didáctica 2 · Ciberseguridad de sistemas de protección**","j":"c","c":"C55A11","z":28},
@@ -2818,9 +2818,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-04","file":"GP-04 UD2 - Guía práctica de inteligencia artificial y analítica de video - Evaluación, prueba y supervisión.docx","modified":"2026-12-10T21:48:25","hash":"d28a86c5ceca","blocks":[
+{"code":"GP-04","file":"GP-04 UD2 - Guía práctica de inteligencia artificial y analítica de video - Evaluación, prueba y supervisión.docx","modified":"2026-12-10T22:42:08","hash":"7fc36a9d0906","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidades Didácticas 2 y 3 · Inteligencia artificial y analítica de video**","j":"c","c":"C55A11","z":28},
@@ -3005,9 +3005,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-05","file":"GP-05 UD3 - Guía práctica de alarmas de intrusión - Detección, supervisión y comunicación.docx","modified":"2026-12-10T21:48:25","hash":"7d3a30176dc5","blocks":[
+{"code":"GP-05","file":"GP-05 UD3 - Guía práctica de alarmas de intrusión - Detección, supervisión y comunicación.docx","modified":"2026-12-10T22:42:09","hash":"a863f0fa5149","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidad Didáctica 3 · Alarmas de intrusión**","j":"c","c":"C55A11","z":28},
@@ -3209,9 +3209,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-06","file":"GP-06 UD3 - Guía práctica de detección y alarma de incendio - Control, integración y pruebas.docx","modified":"2026-12-10T21:48:25","hash":"4df2f652c366","blocks":[
+{"code":"GP-06","file":"GP-06 UD3 - Guía práctica de detección y alarma de incendio - Control, integración y pruebas.docx","modified":"2026-12-10T22:42:10","hash":"02650ddd0095","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidad Didáctica 3 · Detección y alarma de incendio**","j":"c","c":"C55A11","z":28},
@@ -3385,9 +3385,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-07","file":"GP-07 UD3 - Guía práctica de control de accesos - Puertas, credenciales y selección del equipamiento.docx","modified":"2026-12-10T21:48:25","hash":"287c43bae1fe","blocks":[
+{"code":"GP-07","file":"GP-07 UD3 - Guía práctica de control de accesos - Puertas, credenciales y selección del equipamiento.docx","modified":"2026-12-10T22:42:11","hash":"08797c6f04be","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidad Didáctica 3 · Control de accesos**","j":"c","c":"C55A11","z":28},
@@ -3588,9 +3588,9 @@ window.CHEP_DATA = {"generated":"2026-12-10T22:27:58","source":"F:\\SPECIAL PROT
 {"t":"tbl","h":["Control","Acción correctiva","Responsable","Plazo","Estado","Cierre (fecha y firma)"],"w":[900,3300,1500,1100,1238,1600],"r":[["","","","","☐ Abierta ☐ Cerrada",""],["","","","","☐ Abierta ☐ Cerrada",""]]},
 {"t":"p","x":"Firma del encargado: ________________________   Aclaración: ____________________   Fecha: __________"}
 ]},
-{"code":"GP-08","file":"GP-08 UD3 - Guía práctica de videovigilancia - Ubicación de cámaras y selección del equipamiento.docx","modified":"2026-12-10T21:48:25","hash":"de094900602a","blocks":[
+{"code":"GP-08","file":"GP-08 UD3 - Guía práctica de videovigilancia - Ubicación de cámaras y selección del equipamiento.docx","modified":"2026-12-10T22:42:12","hash":"5f10a2285c2b","blocks":[
 {"t":"p","x":"Curso Básico (Nivel 1) de Encargado de Seguridad / Jefe de Esquema","j":"c","c":"404040","z":24},
-{"t":"p","x":"Special Protect Uruguay · Security College US","j":"c","c":"404040","z":22},
+{"t":"p","x":"Special Protect Uruguay","j":"c","c":"404040","z":22},
 {"t":"p","x":"**MATERIA 5**","j":"c","c":"C55A11","z":30},
 {"t":"p","x":"**Uso de la Tecnología y la IA en Protección**","j":"c","c":"000000","z":34},
 {"t":"p","x":"**Unidad Didáctica 3 · Videovigilancia**","j":"c","c":"C55A11","z":28},

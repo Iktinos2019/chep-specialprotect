@@ -411,8 +411,28 @@
         list.appendChild(U.el('a', { class: 'card link-card', href: '#/doc/' + doc.code + '/s/' + s.id }, [U.el('div', { class: 'doc-main' }, U.el('span', { class: 'lc-title', text: s.title })), U.icon('chevron', 20)]));
       });
       page.appendChild(list);
+      if (doc.forms.length) {
+        page.appendChild(U.el('h2', { class: 'sec-t', text: 'Anexos para completar' }));
+        var alist = U.el('div', { class: 'cards' });
+        doc.forms.forEach(function (f) {
+          var meta = U.el('span', { class: 'doc-meta' });
+          alist.appendChild(U.el('a', { class: 'card link-card', href: '#/doc/' + doc.code + '/f/' + f.code }, [
+            U.el('div', { class: 'doc-main' }, [U.el('span', { class: 'lc-title', text: f.title }), meta]),
+            U.icon('form', 20)
+          ]));
+          f.__meta = meta;
+        });
+        page.appendChild(alist);
+      }
       ctx.mount(page);
-      return null;
+      if (!doc.forms.length) return null;
+      return Store.listRecords().then(function (all) {
+        if (!ctx.alive()) return;
+        doc.forms.forEach(function (f) {
+          var n = all.filter(function (r) { return r.form === f.code && r.def; }).length;
+          if (n) f.__meta.textContent = n + (n === 1 ? ' registro guardado' : ' registros guardados');
+        });
+      });
     }
 
     var tabs = [
@@ -533,7 +553,7 @@
     if (st.tables) bits.push(st.tables + (st.tables === 1 ? ' tabla' : ' tablas'));
     var page = U.el('div', { class: 'page' });
     page.appendChild(U.el('section', { class: 'doc-head' }, [
-      U.el('p', { class: 'kicker', text: 'Formulario ' + form.code }),
+      U.el('p', { class: 'kicker', text: (form.annex ? 'Anexo para completar · ' + doc.code : 'Formulario ' + form.code) }),
       U.el('h1', { text: form.title }),
       bits.length ? U.el('p', { class: 'muted small', text: bits.join(' · ') }) : null
     ]));

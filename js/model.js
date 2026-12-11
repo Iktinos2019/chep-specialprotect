@@ -82,6 +82,14 @@
         if (title.toUpperCase() === 'FORMULARIOS IMPRIMIBLES') { target = doc.formsIntro; continue; }
         // El índice impreso de las guías no se muestra: la app arma el suyo con los apartados.
         if (doc.isGuide && title.toUpperCase() === 'CONTENIDO') { target = null; continue; }
+        // Los anexos de las guías (relevamientos, fichas, protocolos) son hojas para completar.
+        var ma = doc.isGuide ? /^Anexo\s+([A-Z])\.\s+/.exec(title) : null;
+        if (ma) {
+          var annex = { code: doc.code + '-' + ma[1], title: title, blocks: [], doc: doc.code, annex: true };
+          doc.forms.push(annex);
+          target = annex.blocks;
+          continue;
+        }
         if (mf) {
           var existing = null;
           for (var k = 0; k < doc.forms.length; k++) if (doc.forms[k].code === mf[1]) existing = doc.forms[k];
@@ -106,6 +114,8 @@
       if (target) target.push(b);
     }
 
+    doc.forms.forEach(function (f) { if (f.annex) f.blocks = annexBlocks(f.blocks); });
+
     // Procedimientos (P-xx): cada uno se puede abrir por separado.
     doc.sections.forEach(function (sec) {
       var out = [], proc = null;
@@ -126,6 +136,72 @@
     });
 
     return doc;
+  }
+
+  /**
+   * Anexo de una guía práctica → bloques de formulario como los de las CHEP.
+   * El texto impreso no cambia; solo se marca dónde el papel deja lugar para escribir:
+   *  - tabla de controles con columnas C / NC / D / N/A (o «Resultado») → un control con escala por fila;
+   *  - tabla de dos columnas sin encabezado → un campo por fila;
+   *  - celdas vacías de las demás tablas → espacios para completar;
+   *  - título en negrita sin tabla debajo («Observaciones») → campo de texto;
+   *  - renglón «Firma: ___   Aclaración: ___   Fecha: ___» → un campo por dato.
+   */
+  var BLANK = '________';
+  function hasSlot(s) { return /☐|_{2,}/.test(s); }
+  function annexBlocks(src) {
+    var out = [];
+    var scaleNote = src.some(function (b) { return b.t === 'p' && /Resultado C, NC, D o N\/A/.test(U.plain(b.x)); });
+    src.forEach(function (b, n) {
+      var nx = src[n + 1];
+      if (b.t === 'p') {
+        var x = b.x.trim();
+        if (/^\*\*[^*]+\*\*$/.test(x) && !hasSlot(x) && (!nx || nx.t !== 'tbl')) { out.push({ t: 'p', x: x + ' ' + BLANK }); return; }
+        var parts = x.split(/\s{2,}/);
+        if (parts.length > 1 && parts.every(function (p) { return /^[^_☐*]+:\s*_{2,}$/.test(p); })) {
+          parts.forEach(function (p) { out.push({ t: 'p', x: p }); });
+          return;
+        }
+        out.push(b);
+        return;
+      }
+      if (b.t !== 'tbl') { out.push(b); return; }
+      var full = b.r.filter(function (r) { return r.length > 1; });
+      if (!b.h) {
+        if (full.length && b.r.every(function (r) { return r.length === 2; })) {
+          b.r.forEach(function (r) {
+            out.push({ t: 'p', lb: U.plain(r[0]).trim(), x: r[1].trim() ? r[1] : BLANK });
+          });
+        } else out.push(b);
+        return;
+      }
+      // Columnas que en todas las filas traen solo la casilla para marcar.
+      var boxCols = [];
+      b.h.forEach(function (h, ci) {
+        var isBox = full.length && full.every(function (r) { return String(r[ci] || '').trim() === '☐'; });
+        var isRes = scaleNote && U.norm(h) === 'resultado' && full.length && full.every(function (r) { return !String(r[ci] || '').trim(); });
+        if (isBox || isRes) boxCols.push({ ci: ci, res: isRes });
+      });
+      var opts = null;
+      if (boxCols.length >= 2 && !boxCols.some(function (c) { return c.res; })) opts = boxCols.map(function (c) { return b.h[c.ci]; });
+      else if (boxCols.length === 1 && boxCols[0].res) opts = ['C', 'NC', 'D', 'N/A'];
+      if (opts) {
+        var skip = {};
+        boxCols.forEach(function (c) { skip[c.ci] = 1; });
+        b.r.forEach(function (r) {
+          if (r.length === 1) { out.push({ t: 'bar', x: U.plain(r[0]) }); return; }
+          var cells = r.filter(function (c, ci) { return !skip[ci] && String(c).trim(); });
+          var num = cells.length > 1 && /^[A-Z]?\d+$/.test(U.plain(cells[0]).trim()) ? U.plain(cells[0]).trim() : '';
+          out.push({ t: 'chk', x: cells.join(' '), o: opts, code: num, tx: num ? U.plain(cells.slice(1).join(' ')) : '' });
+        });
+        return;
+      }
+      out.push({ t: 'tbl', h: b.h, w: b.w, r: b.r.map(function (r) {
+        if (r.length !== b.h.length) return r;
+        return r.map(function (c, ci) { return String(c).trim() ? c : BLANK; });
+      }) });
+    });
+    return out;
   }
 
   /** Enlace interno para un código (CHEP-CIB, F-IA02, P-A07...). */
@@ -219,13 +295,16 @@
     if (tok.type !== 'text') return tok.type;
     var l = U.norm(label || '');
     if (/^firma\b/.test(l)) return 'sign';
-    if (/^fecha\s*(y|\/)\s*hora/.test(l)) return 'datetime';
-    if (/^fecha\b/.test(l) && l.indexOf('/') < 0) return 'date';
+    // «Fecha y hora (día / noche)» pide dos momentos: queda como texto libre.
+    if (/^fecha\s*(y|\/)\s*hora/.test(l) && !/\(.*\/.*\)/.test(l)) return 'datetime';
+    // «Fecha y responsable» lleva dos datos: queda como texto libre.
+    if (/^fecha\b/.test(l) && l.indexOf('/') < 0 && !/\sy\s/.test(l)) return 'date';
     return 'text';
   };
 
   function describeCheck(b) {
     var plain = U.plain(b.x);
+    if (b.code) return { kind: 'chk', opts: b.o, code: b.code, who: '', text: b.tx };
     var code = '', who = '', text = plain;
     var m = /^([A-Z]?\d+(?:\.\d+)?)\s+\(([A-Z](?:\s*\/\s*[A-Z])*)\)\s+([\s\S]*)$/.exec(plain);
     if (m) { code = m[1]; who = m[2].replace(/\s/g, ''); text = m[3]; }
@@ -238,6 +317,11 @@
 
   function describeText(b) {
     var toks = M.tokens(b.x);
+    // Fila de una ficha de las guías: el rótulo viene aparte (primera columna de la tabla impresa).
+    if (b.lb) {
+      if (!toks.some(isInput)) return { kind: 'text', x: '**' + b.lb + '** ' + b.x };
+      return { kind: 'field', label: b.lb, toks: toks, single: toks.length === 1 && toks[0].k === 'in' };
+    }
     if (!toks.some(isInput)) return { kind: b.t === 'p' ? 'text' : b.t, x: b.x };
     var t0 = toks[0];
     if (t0.k === 't') {
@@ -311,7 +395,7 @@
   function blockText(b) {
     if (b.t === 'tbl') return (b.h || []).join(' ') + ' ' + b.r.map(function (r) { return r.join(' '); }).join(' ');
     if (b.t === 'meta') return (b.c || []).join(' ');
-    return b.x || '';
+    return (b.lb ? b.lb + ' ' : '') + (b.x || '');
   }
   function buildSearch() {
     searchIndex = [];
