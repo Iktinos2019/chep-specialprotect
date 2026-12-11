@@ -166,7 +166,7 @@
   }
 
   function docCard(d) {
-    var meta = d.isRef ? (d.revision || '') : (d.forms.length + ' formularios · ' + d.procs.length + ' procedimientos');
+    var meta = d.isGuide ? (d.sections.length + ' apartados') : d.isRef ? (d.revision || '') : (d.forms.length + ' formularios · ' + d.procs.length + ' procedimientos');
     return U.el('a', { class: 'card doc-card', href: '#/doc/' + d.code }, [
       U.el('div', { class: 'doc-main' }, [
         U.el('span', { class: 'doc-code', text: d.code }),
@@ -184,7 +184,35 @@
     return g && g.guias ? g.guias : [];
   }
 
-  /** Cada guía se abre como PDF en el visor del teléfono; la copia sin conexión la da sw.js. */
+  /** PDF de un documento (CHEP, MRNT-P o guía), si el conversor lo dejó en la app. */
+  function pdfInfo(code) {
+    var g = window.GUIAS_DATA || {}, hit = null;
+    (g.guias || []).concat(g.pdfs || []).forEach(function (p) { if (p.code === code) hit = p; });
+    return hit;
+  }
+
+  /** Botón «Descargar PDF». El archivo no viene con la app: se baja en el momento (necesita conexión la primera vez). */
+  function pdfButton(doc) {
+    var p = pdfInfo(doc.code);
+    if (!p) return null;
+    var name = doc.code + (doc.isGuide ? ' - ' + doc.area : '') + '.pdf';
+    var btn = U.el('button', { type: 'button', class: 'btn outline wide-btn' }, [U.icon('download', 18), 'Descargar PDF (' + p.kb + ' KB)']);
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      fetch(p.file + '?v=' + p.hash).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      }).then(function (blob) {
+        U.download(new Blob([blob], { type: 'application/pdf' }), name);
+        U.toast('PDF descargado: ' + name, 4000);
+      }).catch(function () {
+        U.toast('No se pudo bajar el PDF. Hace falta conexión la primera vez.', 4500);
+      }).then(function () { btn.disabled = false; });
+    });
+    return btn;
+  }
+
+  /** Guía que todavía no tiene su texto en la app: se abre el PDF. */
   function guideCard(g) {
     return U.el('a', { class: 'card doc-card', href: g.file + '?v=' + g.hash, target: '_blank', rel: 'noopener', type: 'application/pdf' }, [
       U.el('div', { class: 'doc-main' }, [
@@ -307,17 +335,19 @@
     var recent = U.el('section', { class: 'sec', hidden: true });
     page.appendChild(recent);
     // Primero cómo instalar (guías prácticas) y después cómo mantener (CHEP).
-    var guias = guideList();
-    if (guias.length) {
+    var guias = M.docs.filter(function (d) { return d.isGuide; });
+    var soloPdf = guideList().filter(function (g) { return !M.byCode[g.code]; });
+    if (guias.length || soloPdf.length) {
       page.appendChild(U.el('h2', { class: 'sec-t', text: 'Guías prácticas · Cómo instalar' }));
       var gc = U.el('div', { class: 'cards' });
-      guias.forEach(function (g) { gc.appendChild(guideCard(g)); });
+      guias.forEach(function (d) { gc.appendChild(docCard(d)); });
+      soloPdf.forEach(function (g) { gc.appendChild(guideCard(g)); });
       page.appendChild(gc);
       page.appendChild(qrRow());
     }
     page.appendChild(U.el('h2', { class: 'sec-t', text: 'CHEP · Cómo mantener' }));
     var cards = U.el('div', { class: 'cards' });
-    M.docs.filter(function (d) { return !d.isRef; }).forEach(function (d) { cards.appendChild(docCard(d)); });
+    M.docs.filter(function (d) { return !d.isRef && !d.isGuide; }).forEach(function (d) { cards.appendChild(docCard(d)); });
     page.appendChild(cards);
     var refs = M.docs.filter(function (d) { return d.isRef; });
     if (refs.length) {
@@ -360,16 +390,21 @@
     if (!doc) return notFound(ctx);
     setBar({ title: doc.code, sub: doc.area });
     var page = U.el('div', { class: 'page' });
-    page.appendChild(U.el('section', { class: 'doc-head' }, [
+    var head = U.el('section', { class: 'doc-head' });
+    doc.coverTop.forEach(function (t) { head.appendChild(U.el('p', { class: 'muted small', text: t })); });
+    U.add(head, [
       U.el('p', { class: 'kicker', text: doc.kind }),
       U.el('h1', { text: doc.area }),
       doc.subtitle ? U.el('p', { class: 'doc-head-sub', text: doc.subtitle }) : null,
-      doc.finalidad ? U.el('div', { class: 'note info' }, U.rich(doc.finalidad, true)) : null,
-      doc.revision ? U.el('p', { class: 'muted small', text: doc.revision }) : null,
-      qrRow()
-    ]));
+      doc.finalidad ? U.el('div', { class: 'note info' }, U.rich(doc.finalidad, true)) : null
+    ]);
+    if (doc.isGuide) doc.coverBottom.forEach(function (t) { head.appendChild(U.el('p', { class: 'muted small', text: t })); });
+    else if (doc.revision) head.appendChild(U.el('p', { class: 'muted small', text: doc.revision }));
+    head.appendChild(qrRow());
+    page.appendChild(head);
+    U.add(page, pdfButton(doc));
 
-    if (doc.isRef) {
+    if (doc.isRef || doc.isGuide) {
       page.appendChild(renderBlocks(doc.intro, doc.code));
       var list = U.el('div', { class: 'cards' });
       doc.sections.forEach(function (s) {
@@ -1245,7 +1280,7 @@
     setBar({ title: 'Buscar' });
     var page = U.el('div', { class: 'page' });
     page.appendChild(searchBox(App.query));
-    var TYPE = { sec: 'Guía', proc: 'Procedimiento', form: 'Formulario', ref: 'Referencia' };
+    var TYPE = { sec: 'Guía', proc: 'Procedimiento', form: 'Formulario', ref: 'Referencia', gp: 'Guía práctica' };
     var res = App.query ? M.search(App.query) : [];
     if (!App.query) page.appendChild(U.el('p', { class: 'muted', text: 'Escribir una palabra o un código (por ejemplo, F-08 o biometría).' }));
     else if (!res.length) page.appendChild(U.el('div', { class: 'empty' }, U.el('p', { text: 'Sin resultados para «' + App.query + '».' })));
@@ -1437,9 +1472,6 @@
       vt.appendChild(U.el('div', { class: 'ver-i' }, [U.el('b', { text: d.code }), U.el('span', { text: (d.revision ? d.revision + ' · ' : '') + 'archivo del ' + U.fmtDateTime(d.modified) })]));
     });
     about.appendChild(qrRow());
-    guideList().forEach(function (g) {
-      vt.appendChild(U.el('div', { class: 'ver-i' }, [U.el('b', { text: g.code }), U.el('span', { text: 'archivo del ' + U.fmtDateTime(g.modified) })]));
-    });
     about.appendChild(vt);
     page.appendChild(about);
     ctx.mount(page);

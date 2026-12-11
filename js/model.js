@@ -33,15 +33,30 @@
   function buildDoc(d) {
     var doc = {
       code: d.code, file: d.file, modified: d.modified, hash: d.hash,
-      isRef: d.code.indexOf('CHEP-') !== 0,
+      isGuide: /^GP-\d+$/.test(d.code),
+      isRef: d.code.indexOf('CHEP-') !== 0 && !/^GP-\d+$/.test(d.code),
       sections: [], forms: [], procs: [], formsIntro: [], intro: [],
-      family: '', area: '', kind: '', subtitle: '', finalidad: '', revision: ''
+      family: '', area: '', kind: '', subtitle: '', finalidad: '', revision: '',
+      coverTop: [], coverBottom: []
     };
     var blocks = d.blocks || [];
     var i = 0, pre = [];
     while (i < blocks.length && blocks[i].t !== 'h1') pre.push(blocks[i++]);
 
-    if (doc.isRef) {
+    if (doc.isGuide) {
+      // Portada de una guía práctica: el título es el renglón centrado de letra más grande;
+      // el anterior es la unidad didáctica y el siguiente, el subtítulo.
+      var cov = pre.filter(function (b) { return b.t === 'p' && b.j === 'c'; });
+      var ti = 0;
+      cov.forEach(function (b, n) { if ((b.z || 0) > (cov[ti].z || 0)) ti = n; });
+      var line = function (n) { return cov[n] ? U.plain(cov[n].x) : ''; };
+      doc.area = line(ti) || d.code;
+      doc.kind = ti > 0 ? line(ti - 1) : 'Guía práctica';
+      doc.subtitle = line(ti + 1);
+      doc.coverTop = cov.slice(0, Math.max(0, ti - 1)).map(function (b) { return U.plain(b.x); });
+      doc.coverBottom = cov.slice(ti + 2).map(function (b) { return U.plain(b.x); });
+      doc.revision = doc.coverBottom.length ? doc.coverBottom[doc.coverBottom.length - 1] : '';
+    } else if (doc.isRef) {
       var ps = pre.filter(function (b) { return b.t === 'p'; });
       doc.area = ps[0] ? U.plain(ps[0].x) : d.code;
       doc.revision = ps[1] ? U.plain(ps[1].x) : '';
@@ -65,6 +80,8 @@
         var title = b.x.trim();
         var mf = RE_FORM.exec(title);
         if (title.toUpperCase() === 'FORMULARIOS IMPRIMIBLES') { target = doc.formsIntro; continue; }
+        // El índice impreso de las guías no se muestra: la app arma el suyo con los apartados.
+        if (doc.isGuide && title.toUpperCase() === 'CONTENIDO') { target = null; continue; }
         if (mf) {
           var existing = null;
           for (var k = 0; k < doc.forms.length; k++) if (doc.forms[k].code === mf[1]) existing = doc.forms[k];
@@ -303,7 +320,7 @@
         var text = U.plain(blocks.map(blockText).join(' · ')).replace(/_{2,}/g, ' ').replace(/☐/g, '').replace(/\s+/g, ' ');
         searchIndex.push({ type: type, doc: doc.code, code: code, title: title, href: href, text: text, ntext: U.norm(text), ntitle: U.norm(code + ' ' + title) });
       }
-      doc.sections.forEach(function (s) { add(doc.isRef ? 'ref' : 'sec', s.title, '', '#/doc/' + doc.code + '/s/' + s.id, s.blocks); });
+      doc.sections.forEach(function (s) { add(doc.isGuide ? 'gp' : doc.isRef ? 'ref' : 'sec', s.title, '', '#/doc/' + doc.code + '/s/' + s.id, s.blocks); });
       doc.procs.forEach(function (p) { add('proc', p.title, p.code, '#/doc/' + doc.code + '/p/' + p.code, p.blocks); });
       doc.forms.forEach(function (f) { add('form', f.title, f.code, '#/doc/' + doc.code + '/f/' + f.code, f.blocks); });
     });

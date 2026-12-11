@@ -6,7 +6,7 @@
  *   los cambios se ven al abrir la app la vez siguiente. "Más > Buscar actualización" lo fuerza.
  * Los registros del usuario no pasan por acá: están en la base local del navegador.
  */
-var CACHE = 'chep-app-v10';
+var CACHE = 'chep-app-v12';
 var SHELL = './';
 var STAMP = '__ultima-actualizacion__';
 var REFRESH_MS = 6 * 60 * 60 * 1000;
@@ -16,11 +16,8 @@ var ASSETS = [
   'img/sp-320.png', 'img/scus-320.png', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png',
   'img/apple-touch-icon.png', 'img/favicon-48.png', 'img/qr1.png', 'img/qr2.png', 'img/qr3.png', 'data/guias-data.js'
 ];
-// Guías prácticas (PDF): la lista sale de data/guias-data.js, que arma el conversor.
-try {
-  importScripts('data/guias-data.js');
-  ASSETS = ASSETS.concat(self.GUIAS_DATA.guias.map(function (g) { return g.file; }));
-} catch (e) { /* sin la lista, las guías se piden a la red */ }
+// Los PDF de las guías y de los CHEP no se guardan al instalar (el texto ya está en la app):
+// se bajan con «Descargar PDF» y quedan guardados desde ese momento.
 // En la PC de desarrollo (localhost) se usa siempre la red para ver los cambios al instante.
 // "sw.js?modo=publicado" permite probar ahí mismo el comportamiento del sitio publicado.
 var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname) && self.location.search.indexOf('modo=publicado') < 0;
@@ -88,7 +85,18 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate' && !isPdf) e.waitUntil(maybeRefresh());
   e.respondWith(caches.open(CACHE).then(function (cache) {
     return cache.match(key, { ignoreSearch: true });
-  }).then(function (hit) { return hit || fetch(req); }));
+  }).then(function (hit) {
+    if (hit) return hit;
+    if (!isPdf) return fetch(req);
+    // Primera descarga de un PDF: se guarda una copia para la próxima vez.
+    return fetch(req).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (cache) { return cache.put(url.pathname, copy); });
+      }
+      return res;
+    });
+  }));
 });
 
 // "Más > Buscar actualización": baja ya la versión publicada y avisa a la app.

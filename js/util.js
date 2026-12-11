@@ -50,7 +50,8 @@
     return out;
   };
 
-  var RE_CODE = /(CHEP-(?:CIB|IA|ALA|ACC|VID)|MRNT-P|[FP]-[A-Z]{0,3}\d{2})(?![\w-])/g;
+  // Remisiones internas (CHEP-CIB, F-IA02, GP-08...) y direcciones web (las fuentes de las guías).
+  var RE_CODE = /(CHEP-(?:CIB|IA|ALA|ACC|VID)|MRNT-P|GP-\d{2}|[FP]-[A-Z]{0,3}\d{2}|https?:\/\/[^\s<>"]+[^\s<>".,;:)\]])(?![\w-])/g;
 
   /**
    * Texto con negritas y, si linkCodes es verdadero, con las remisiones
@@ -67,10 +68,12 @@
         var last = 0, m;
         RE_CODE.lastIndex = 0;
         while ((m = RE_CODE.exec(line))) {
-          var href = window.M.hrefFor(m[1]);
+          var web = /^https?:/.test(m[1]);
+          var href = web ? m[1] : window.M.hrefFor(m[1]);
           if (!href) continue;
           if (m.index > last) host.appendChild(document.createTextNode(line.slice(last, m.index)));
-          host.appendChild(U.el('a', { class: 'ref', href: href, text: m[1] }));
+          host.appendChild(web ? U.el('a', { class: 'ref web', href: href, target: '_blank', rel: 'noopener noreferrer', text: m[1] })
+            : U.el('a', { class: 'ref', href: href, text: m[1] }));
           last = m.index + m[1].length;
         }
         if (last < line.length) host.appendChild(document.createTextNode(line.slice(last)));
