@@ -1,0 +1,6 @@
+# Encabezados para el sitio publicado (los leen Netlify y Cloudflare Pages).
+# X-Robots-Tag pide a los buscadores que no indexen ningún archivo de la app.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
