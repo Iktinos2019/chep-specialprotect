@@ -6,13 +6,13 @@
  *   los cambios se ven al abrir la app la vez siguiente. "Más > Buscar actualización" lo fuerza.
  * Los registros del usuario no pasan por acá: están en la base local del navegador.
  */
-var CACHE = 'chep-app-v13';
+var CACHE = 'chep-app-v14';
 var SHELL = './';
 var STAMP = '__ultima-actualizacion__';
 var REFRESH_MS = 6 * 60 * 60 * 1000;
 var ASSETS = [
   './', 'manifest.json', 'css/app.css', 'data/chep-data.js',
-  'js/util.js', 'js/model.js', 'js/store.js', 'js/lock.js', 'js/folder.js', 'js/forms.js', 'js/report.js', 'js/pdf.js', 'js/app.js',
+  'js/util.js', 'js/model.js', 'js/store.js', 'js/lock.js', 'js/folder.js', 'js/forms.js', 'js/report.js', 'js/pdf.js', 'js/narrator.js', 'js/app.js',
   'img/sp-320.png', 'img/scus-320.png', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png',
   'img/apple-touch-icon.png', 'img/favicon-48.png', 'img/qr1.png', 'img/qr2.png', 'img/qr3.png', 'data/guias-data.js'
 ];

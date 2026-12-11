@@ -95,6 +95,7 @@
     else if (App.stack[App.stack.length - 1] !== h) App.stack.push(h);
     App.current = h;
     if (leave) { try { leave(); } catch (e) { /* nada */ } leave = null; }
+    if (window.Narrator) window.Narrator.stop();      // al cambiar de pantalla, el narrador se calla
     document.body.classList.remove('no-nav');
 
     var tk = ++App.token;
@@ -326,10 +327,34 @@
   function homeView(ctx) {
     setBar({ brand: true });
     var page = U.el('div', { class: 'page' });
+    var nGuias = M.docs.filter(function (d) { return d.isGuide; }).length;
+    var nChep = M.docs.filter(function (d) { return !d.isGuide && !d.isRef; }).length;
+    var nForms = M.docs.reduce(function (a, d) { return a + d.forms.length; }, 0);
+    function stat(n, label) { return U.el('div', { class: 'hero-stat' }, [U.el('b', { text: String(n) }), U.el('span', { text: label })]); }
+    var net = U.el('div', { class: 'hero-net' });
+    function paintNet() {
+      var on = navigator.onLine !== false;
+      net.className = 'hero-net' + (on ? ' on' : '');
+      U.clear(net);
+      U.add(net, [U.el('i', { 'aria-hidden': 'true' }), on ? 'En línea' : 'Sin conexión · funciona igual']);
+    }
+    paintNet();
+    window.ononline = window.onoffline = paintNet;
     page.appendChild(U.el('section', { class: 'hero' }, [
-      U.el('img', { class: 'hero-logo', src: 'img/sp-320.png', alt: 'Emblema de Special Protect Uruguay', width: '132', height: '131' }),
+      U.el('span', { class: 'hud tl', 'aria-hidden': 'true' }), U.el('span', { class: 'hud tr', 'aria-hidden': 'true' }),
+      U.el('span', { class: 'hud bl', 'aria-hidden': 'true' }), U.el('span', { class: 'hud br', 'aria-hidden': 'true' }),
+      net,
+      U.el('div', { class: 'hero-emblem' }, [
+        U.el('span', { class: 'ring r1', 'aria-hidden': 'true' }),
+        U.el('span', { class: 'ring r2', 'aria-hidden': 'true' }),
+        U.el('img', { class: 'hero-logo', src: 'img/sp-320.png', alt: 'Emblema de Special Protect Uruguay', width: '112', height: '111' })
+      ]),
       U.el('p', { class: 'hero-kicker', text: 'CHEP' }),
-      U.el('h1', { text: 'Caja de Herramientas del Encargado de Protección' })
+      U.el('h1', { class: 'hero-title' }, [
+        U.el('span', { class: 'ht-1', text: 'Caja de Herramientas' }), ' ',
+        U.el('span', { class: 'ht-2', text: 'del Encargado de Protección' })
+      ]),
+      U.el('div', { class: 'hero-stats' }, [stat(nGuias, 'guías'), stat(nChep, 'CHEP'), stat(nForms, 'formularios')])
     ]));
     page.appendChild(searchBox(''));
     var recent = U.el('section', { class: 'sec', hidden: true });
@@ -517,6 +542,7 @@
     setBar({ title: doc.code, sub: doc.area });
     var page = U.el('div', { class: 'page reader' });
     page.appendChild(U.el('h1', { class: 'g-h1', text: sec.title }));
+    U.add(page, window.Narrator.bar(page));
     page.appendChild(renderBlocks(sec.blocks, doc.code));
     var pv = doc.sections[idx - 1], nx = doc.sections[idx + 1];
     U.add(page, pager(pv ? { href: '#/doc/' + code + '/s/' + pv.id, label: pv.num ? 'Apartado ' + pv.num : 'Anterior' } : null, nx ? { href: '#/doc/' + code + '/s/' + nx.id, label: nx.num ? 'Apartado ' + nx.num : 'Siguiente' } : null));
@@ -534,6 +560,7 @@
     var page = U.el('div', { class: 'page reader' });
     page.appendChild(U.el('p', { class: 'kicker', text: 'Procedimiento ' + proc.code }));
     page.appendChild(U.el('h1', { class: 'g-h1', text: proc.title }));
+    U.add(page, window.Narrator.bar(page));
     page.appendChild(renderBlocks(proc.blocks, doc.code));
     var pv = doc.procs[idx - 1], nx = doc.procs[idx + 1];
     U.add(page, pager(pv ? { href: '#/doc/' + code + '/p/' + pv.code, label: pv.code } : null, nx ? { href: '#/doc/' + code + '/p/' + nx.code, label: nx.code } : null));
@@ -1387,6 +1414,29 @@
     if (el && !el.disabled) clickSound();
   }, true);
 
+  // Animación al tocar: el botón se hunde un instante y sale una onda desde el dedo.
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('pointerdown', function (e) {
+    if (calm || e.button > 0) return;
+    var el = e.target && e.target.closest && e.target.closest('button, a[href], [role="tab"], [role="radio"], summary');
+    if (!el || el.disabled) return;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'inline') return;                      // enlaces dentro de un texto
+    el.classList.remove('tap');
+    void el.offsetWidth;                                      // reinicia la animación si se toca seguido
+    el.classList.add('tap');
+    var r = el.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 2.2;
+    var wave = U.el('span', { class: 'rip', 'aria-hidden': 'true' });
+    wave.style.width = wave.style.height = size + 'px';
+    wave.style.left = (e.clientX - r.left - size / 2) + 'px';
+    wave.style.top = (e.clientY - r.top - size / 2) + 'px';
+    if (cs.position === 'static') el.style.position = 'relative';
+    el.classList.add('rip-host');
+    el.appendChild(wave);
+    setTimeout(function () { wave.remove(); el.classList.remove('tap'); }, 520);
+  }, true);
+
   function moreView(ctx) {
     setBar({ brand: true });
     var page = U.el('div', { class: 'page' });
@@ -1423,6 +1473,41 @@
       soundRow.appendChild(U.el('button', { type: 'button', class: 'fchip' + (Sound.on === s[0] ? ' on' : ''), 'aria-pressed': Sound.on === s[0] ? 'true' : 'false', text: s[1], onclick: function () { setSound(s[0]); route(); } }));
     });
     page.appendChild(U.el('section', { class: 'panel' }, [U.el('h2', { class: 'sec-t', text: 'Apariencia' }), themeRow, soundRow]));
+
+    // Narrador
+    var NR = window.Narrator;
+    if (NR && NR.supported) {
+      var voiceSel = U.el('select', { class: 'in wide', 'aria-label': 'Voz del narrador' });
+      var voiceNote = U.el('p', { class: 'muted small' });
+      var fillVoices = function () {
+        var vs = NR.voices(), cur = NR.voice();
+        U.clear(voiceSel);
+        vs.forEach(function (v) {
+          var o = U.el('option', { value: v.name, text: v.name + ' (' + v.lang + ')' + (v.localService ? '' : ' · necesita conexión') });
+          if (cur && cur.name === v.name) o.selected = true;
+          voiceSel.appendChild(o);
+        });
+        voiceSel.hidden = !vs.length;
+        voiceNote.textContent = vs.length
+          ? 'Las voces son las que trae este teléfono. Para sumar otras o mejorar la calidad: ajustes del teléfono, «Salida de texto a voz» (Android) o «Contenido leído» (iPhone).'
+          : 'Este teléfono no informa voces en español. El narrador usa la voz por defecto; se pueden instalar voces desde los ajustes del teléfono (texto a voz).';
+      };
+      fillVoices();
+      window.speechSynthesis.onvoiceschanged = fillVoices;
+      voiceSel.addEventListener('change', function () { NR.setVoice(voiceSel.value); NR.sample(); });
+      var rateRow = U.el('div', { class: 'chips-row' });
+      NR.rates.forEach(function (r) {
+        var on = NR.rate() === r;
+        rateRow.appendChild(U.el('button', { type: 'button', class: 'fchip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', text: String(r).replace('.', ',') + '×', onclick: function () { NR.setRate(r); route(); } }));
+      });
+      page.appendChild(U.el('section', { class: 'panel' }, [
+        U.el('h2', { class: 'sec-t', text: 'Narrador' }),
+        U.el('p', { class: 'muted', text: 'Lee en voz alta los apartados de las guías, los CHEP y los procedimientos. Se activa con el botón «Escuchar» de cada pantalla.' }),
+        voiceSel, rateRow,
+        U.el('button', { type: 'button', class: 'btn outline', onclick: function () { NR.sample(); } }, [U.icon('speaker', 18), 'Probar la voz']),
+        voiceNote
+      ]));
+    }
 
     // Copia de seguridad
     var file = U.el('input', { type: 'file', accept: 'application/json,.json', class: 'hidden-file', 'aria-hidden': 'true', tabindex: '-1' });

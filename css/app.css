@@ -111,10 +111,111 @@ body.no-nav .nav { display: none; }
 }
 
 /* ---------- Inicio ---------- */
-.hero { text-align: center; padding: 8px 0 4px; }
-.hero-logo { width: 132px; height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
-.hero-kicker { margin-top: 10px; color: var(--gold); font-weight: 800; letter-spacing: .34em; font-size: .9rem; padding-left: .34em; }
-.hero h1 { margin: 4px auto 0; font-size: 1.4rem; line-height: 1.22; max-width: 19ch; text-wrap: balance; }
+/* Portada de inicio: panel oscuro tipo tablero (igual en tema claro y oscuro, como la barra superior). */
+.hero {
+  position: relative; overflow: hidden; text-align: center; padding: 34px 16px 18px;
+  border-radius: 18px; border: 1px solid rgba(210, 168, 108, .32); color: var(--brand-tx);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(210, 168, 108, .2), transparent 62%),
+    linear-gradient(rgba(210, 168, 108, .07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(210, 168, 108, .07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #111114, #0a0a0b);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+/* Línea de barrido que recorre el panel. */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 70px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(232, 201, 150, .1) 85%, rgba(232, 201, 150, .5));
+  transform: translateY(-80px); animation: hero-scan 6.5s linear infinite;
+}
+@keyframes hero-scan { 0% { transform: translateY(-80px); } 60%, 100% { transform: translateY(460px); } }
+.hud { position: absolute; width: 16px; height: 16px; border: 2px solid var(--brand-gold); opacity: .85; }
+.hud.tl { top: 9px; left: 9px; border-right: 0; border-bottom: 0; border-top-left-radius: 5px; }
+.hud.tr { top: 9px; right: 9px; border-left: 0; border-bottom: 0; border-top-right-radius: 5px; }
+.hud.bl { bottom: 9px; left: 9px; border-right: 0; border-top: 0; border-bottom-left-radius: 5px; }
+.hud.br { bottom: 9px; right: 9px; border-left: 0; border-top: 0; border-bottom-right-radius: 5px; }
+.hero-net {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
+  font: 700 .66rem/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: #b9b2a4; white-space: nowrap;
+}
+.hero-net i { width: 7px; height: 7px; border-radius: 50%; background: #ebb24c; }
+.hero-net.on i { background: #49ba78; box-shadow: 0 0 0 0 rgba(73, 186, 120, .6); animation: hero-pulse 2.2s ease-out infinite; }
+@keyframes hero-pulse { 0% { box-shadow: 0 0 0 0 rgba(73, 186, 120, .6); } 100% { box-shadow: 0 0 0 9px rgba(73, 186, 120, 0); } }
+.hero-emblem { position: relative; width: 156px; height: 156px; margin: 0 auto; display: grid; place-items: center; }
+.hero-logo { position: relative; width: 112px; height: auto; filter: drop-shadow(0 0 18px rgba(210, 168, 108, .35)) drop-shadow(0 6px 14px rgba(0, 0, 0, .6)); }
+.ring { position: absolute; border-radius: 50%; }
+.ring.r1 { inset: 0; border: 1.5px dashed rgba(210, 168, 108, .55); animation: hero-spin 40s linear infinite; }
+.ring.r2 {
+  inset: 10px; background: conic-gradient(from 0deg, transparent 0 62%, rgba(232, 201, 150, .95) 78%, transparent 80%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: hero-spin 5s linear infinite;
+}
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+.hero-kicker {
+  margin-top: 12px; font-weight: 800; letter-spacing: .42em; font-size: 1.05rem; padding-left: .42em;
+  background: linear-gradient(90deg, #8d6439, #f3dcb0 45%, #d2a86c 70%, #8d6439); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* Título: letra condensada del propio teléfono (sin descargar fuentes), en dos niveles. */
+.hero h1 {
+  margin: 8px auto 0; color: var(--brand-tx); font-weight: 400;
+  font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Avenir Next Condensed", sans-serif-condensed, var(--font);
+  font-stretch: condensed;
+}
+.ht-1 {
+  display: block; font-size: clamp(1.25rem, 6.9vw, 1.72rem); line-height: 1.08; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 20%, #e8c996 78%, #b98a4e); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(210, 168, 108, .28));
+}
+.ht-2 {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 7px;
+  font-size: clamp(.68rem, 3.5vw, .86rem); line-height: 1.2; font-weight: 600; letter-spacing: .22em; white-space: nowrap; text-transform: uppercase; color: #cfc6b4;
+}
+.ht-2::before, .ht-2::after { content: ""; flex: 1; max-width: 26px; height: 1px; background: linear-gradient(90deg, transparent, var(--brand-gold)); }
+.ht-2::after { transform: scaleX(-1); }
+.hero-stats { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.hero-stat {
+  flex: 1; max-width: 108px; padding: 8px 4px 7px; border-radius: 10px; border: 1px solid rgba(210, 168, 108, .28);
+  background: rgba(210, 168, 108, .07); display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.hero-stat b { font: 800 1.25rem/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: #e8c996; }
+.hero-stat span { font-size: clamp(.5rem, 2.6vw, .64rem); white-space: nowrap; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #b9b2a4; }
+/* Narrador: barra «Escuchar» de las pantallas de lectura. Mientras lee queda fija arriba. */
+.narr { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
+.narr.on {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 20; padding: 8px;
+  border-radius: 14px; border: 1px solid var(--gold); background: var(--card); box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+}
+.narr .btn { min-height: 42px; padding: 8px 12px; }
+.narr-rate { min-width: 58px; font-variant-numeric: tabular-nums; }
+.narr-pos { margin-left: auto; color: var(--tx2); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.narr-now { background: rgba(210, 168, 108, .16); box-shadow: 0 0 0 6px rgba(210, 168, 108, .16); border-radius: 6px; transition: background .2s, box-shadow .2s; }
+@media print { .narr { display: none; } }
+/* Animación al tocar botones, tarjetas y pestañas (la dispara app.js). */
+.rip-host { overflow: hidden; }
+.tap { animation: tap-press .32s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tap-press { 0% { transform: scale(1); } 35% { transform: scale(.955); } 100% { transform: scale(1); } }
+.rip {
+  position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0); opacity: .55;
+  background: radial-gradient(circle, rgba(232, 201, 150, .55), rgba(210, 168, 108, .25) 55%, transparent 70%);
+  animation: rip-wave .5s ease-out forwards;
+}
+.btn.primary .rip, .tab.on .rip, .fchip.on .rip { background: radial-gradient(circle, rgba(255, 255, 255, .7), rgba(255, 255, 255, .25) 55%, transparent 70%); }
+@keyframes rip-wave { to { transform: scale(1); opacity: 0; } }
+@media print { .rip { display: none; } }
+/* Barra superior: línea dorada con un destello que la recorre. */
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #f3dcb0, transparent) no-repeat 0 0 / 35% 100%;
+  animation: bar-glint 5s ease-in-out infinite;
+}
+@keyframes bar-glint { 0% { background-position: -60% 0; } 70%, 100% { background-position: 160% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .topbar::after { animation: none; display: none; }
+  .ring.r1, .ring.r2, .hero-net.on i { animation: none; }
+}
+@media print { .hero::after, .topbar::after { display: none; } }
 
 .search {
   display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 50px; border-radius: 14px;
