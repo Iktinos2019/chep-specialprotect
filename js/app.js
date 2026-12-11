@@ -1583,8 +1583,7 @@
     var about = U.el('section', { class: 'panel about' }, [
       U.el('h2', { class: 'sec-t', text: 'Acerca de' }),
       U.el('div', { class: 'about-logos' }, [
-        U.el('img', { src: 'img/sp-320.png', alt: 'Special Protect Uruguay', width: '84', height: '83' }),
-        U.el('img', { src: 'img/scus-320.png', alt: 'Security College US', width: '84', height: '84' })
+        U.el('img', { src: 'img/sp-320.png', alt: 'Special Protect Uruguay', width: '84', height: '83' })
       ]),
       U.el('p', { class: 'muted small', text: 'El texto de las guías y de los formularios se copia sin cambios de los documentos vigentes. Contenido cargado el ' + U.fmtDateTime(M.generated) + '.' })
     ]);
