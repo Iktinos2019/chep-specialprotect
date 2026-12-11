@@ -362,24 +362,40 @@
     // Primero cómo instalar (guías prácticas) y después cómo mantener (CHEP).
     var guias = M.docs.filter(function (d) { return d.isGuide; });
     var soloPdf = guideList().filter(function (g) { return !M.byCode[g.code]; });
+    // Cada listado es un botón desplegable; la app recuerda cuáles quedaron abiertos.
+    var openGroups = {};
+    try { openGroups = JSON.parse(localStorage.getItem('chep-grupos') || '{}') || {}; } catch (e) { openGroups = {}; }
+    function group(id, icon, title, sub, count, body) {
+      var det = U.el('details', { class: 'grp' });
+      if (openGroups[id]) det.open = true;
+      det.appendChild(U.el('summary', { class: 'grp-head' }, [
+        U.el('span', { class: 'grp-ico' }, U.icon(icon, 22)),
+        U.el('span', { class: 'grp-main' }, [U.el('span', { class: 'grp-t', text: title }), U.el('span', { class: 'grp-s', text: sub })]),
+        U.el('span', { class: 'grp-n', text: String(count) }),
+        U.el('span', { class: 'grp-chev' }, U.icon('chevron', 20))
+      ]));
+      det.appendChild(U.el('div', { class: 'grp-body' }, body));
+      det.addEventListener('toggle', function () {
+        openGroups[id] = det.open;
+        try { localStorage.setItem('chep-grupos', JSON.stringify(openGroups)); } catch (e) { /* sin almacenamiento */ }
+      });
+      page.appendChild(det);
+    }
     if (guias.length || soloPdf.length) {
-      page.appendChild(U.el('h2', { class: 'sec-t', text: 'Guías prácticas · Cómo instalar' }));
       var gc = U.el('div', { class: 'cards' });
       guias.forEach(function (d) { gc.appendChild(docCard(d)); });
       soloPdf.forEach(function (g) { gc.appendChild(guideCard(g)); });
-      page.appendChild(gc);
-      page.appendChild(qrRow());
+      group('guias', 'book', 'Guías prácticas', 'Cómo instalar', guias.length + soloPdf.length, [gc, qrRow()]);
     }
-    page.appendChild(U.el('h2', { class: 'sec-t', text: 'CHEP · Cómo mantener' }));
+    var cheps = M.docs.filter(function (d) { return !d.isRef && !d.isGuide; });
     var cards = U.el('div', { class: 'cards' });
-    M.docs.filter(function (d) { return !d.isRef && !d.isGuide; }).forEach(function (d) { cards.appendChild(docCard(d)); });
-    page.appendChild(cards);
+    cheps.forEach(function (d) { cards.appendChild(docCard(d)); });
+    group('chep', 'shield', 'CHEP', 'Cómo mantener', cheps.length, [cards]);
     var refs = M.docs.filter(function (d) { return d.isRef; });
     if (refs.length) {
-      page.appendChild(U.el('h2', { class: 'sec-t', text: 'Referencia normativa' }));
       var rc = U.el('div', { class: 'cards' });
       refs.forEach(function (d) { rc.appendChild(docCard(d)); });
-      page.appendChild(rc);
+      group('ref', 'info', 'Referencia normativa', refs.map(function (d) { return d.code; }).join(' · '), refs.length, [rc]);
     }
     if (App.installEvt) {
       page.appendChild(U.el('button', { type: 'button', class: 'btn outline wide-btn', onclick: doInstall }, [U.icon('download', 18), 'Instalar la app en este teléfono']));

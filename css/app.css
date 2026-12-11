@@ -181,6 +181,26 @@ body.no-nav .nav { display: none; }
 }
 .hero-stat b { font: 800 1.25rem/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: #e8c996; }
 .hero-stat span { font-size: clamp(.5rem, 2.6vw, .64rem); white-space: nowrap; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #b9b2a4; }
+/* Inicio: listados desplegables (guías, CHEP, referencia). */
+.grp { margin-top: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg2); }
+.grp[open] { border-color: rgba(210, 168, 108, .5); }
+.grp-head {
+  display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; list-style: none; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(210, 168, 108, .16), rgba(210, 168, 108, .03) 60%), var(--card);
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.grp-head::-webkit-details-marker { display: none; }
+.grp[open] > .grp-head { border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line); }
+.grp-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--gold); background: rgba(210, 168, 108, .14); border: 1px solid rgba(210, 168, 108, .35); }
+.grp-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.grp-t { font-weight: 800; font-size: 1.08rem; line-height: 1.25; }
+.grp-s { color: var(--tx2); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.grp-n { flex: none; min-width: 30px; padding: 3px 8px; border-radius: 999px; text-align: center; font-weight: 800; font-size: .85rem; color: var(--on-gold); background: var(--gold); }
+.grp-chev { flex: none; display: grid; color: var(--gold); transition: transform .22s ease; }
+.grp[open] .grp-chev { transform: rotate(90deg); }
+.grp-body { padding: 12px; animation: grp-open .26s ease; }
+@keyframes grp-open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .grp-body { animation: none; } .grp-chev { transition: none; } }
 /* Narrador: barra «Escuchar» de las pantallas de lectura. Mientras lee queda fija arriba. */
 .narr { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
 .narr.on {
