@@ -306,10 +306,7 @@
     page.appendChild(searchBox(''));
     var recent = U.el('section', { class: 'sec', hidden: true });
     page.appendChild(recent);
-    page.appendChild(U.el('h2', { class: 'sec-t', text: 'CHEP · Cómo mantener' }));
-    var cards = U.el('div', { class: 'cards' });
-    M.docs.filter(function (d) { return !d.isRef; }).forEach(function (d) { cards.appendChild(docCard(d)); });
-    page.appendChild(cards);
+    // Primero cómo instalar (guías prácticas) y después cómo mantener (CHEP).
     var guias = guideList();
     if (guias.length) {
       page.appendChild(U.el('h2', { class: 'sec-t', text: 'Guías prácticas · Cómo instalar' }));
@@ -318,6 +315,10 @@
       page.appendChild(gc);
       page.appendChild(qrRow());
     }
+    page.appendChild(U.el('h2', { class: 'sec-t', text: 'CHEP · Cómo mantener' }));
+    var cards = U.el('div', { class: 'cards' });
+    M.docs.filter(function (d) { return !d.isRef; }).forEach(function (d) { cards.appendChild(docCard(d)); });
+    page.appendChild(cards);
     var refs = M.docs.filter(function (d) { return d.isRef; });
     if (refs.length) {
       page.appendChild(U.el('h2', { class: 'sec-t', text: 'Referencia normativa' }));
@@ -1297,6 +1298,40 @@
     if (meta) meta.setAttribute('content', '#0b0b0c');
   }
 
+  // ---------------------------------------------------------------------
+  // Sonido de los botones: un "clic" corto generado en el momento (sin archivos de audio).
+  // Se apaga en «Más > Apariencia»; la elección queda guardada en este dispositivo.
+  // ---------------------------------------------------------------------
+  var Sound = { on: true, ctx: null };
+  try { Sound.on = localStorage.getItem('chep-sonido') !== 'no'; } catch (e) { /* sin almacenamiento: queda activado */ }
+  function setSound(on) {
+    Sound.on = !!on;
+    try { localStorage.setItem('chep-sonido', on ? 'si' : 'no'); } catch (e) { /* sin almacenamiento */ }
+  }
+  function clickSound() {
+    if (!Sound.on) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!Sound.ctx) Sound.ctx = new AC();
+      var c = Sound.ctx;
+      if (c.state === 'suspended') c.resume();
+      var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(880, t);
+      o.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + 0.08);
+    } catch (e) { /* sin audio: la app sigue igual */ }
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('button, a[href], [role="tab"], [role="radio"], summary, input[type="checkbox"], input[type="radio"]');
+    if (el && !el.disabled) clickSound();
+  }, true);
+
   function moreView(ctx) {
     setBar({ brand: true });
     var page = U.el('div', { class: 'page' });
@@ -1328,7 +1363,11 @@
     [['dark', 'Oscuro'], ['light', 'Claro (mejor al sol)']].forEach(function (t) {
       themeRow.appendChild(U.el('button', { type: 'button', class: 'fchip' + (cur === t[0] ? ' on' : ''), 'aria-pressed': cur === t[0] ? 'true' : 'false', text: t[1], onclick: function () { setTheme(t[0]); route(); } }));
     });
-    page.appendChild(U.el('section', { class: 'panel' }, [U.el('h2', { class: 'sec-t', text: 'Apariencia' }), themeRow]));
+    var soundRow = U.el('div', { class: 'chips-row' });
+    [[true, 'Sonido en los botones'], [false, 'Sin sonido']].forEach(function (s) {
+      soundRow.appendChild(U.el('button', { type: 'button', class: 'fchip' + (Sound.on === s[0] ? ' on' : ''), 'aria-pressed': Sound.on === s[0] ? 'true' : 'false', text: s[1], onclick: function () { setSound(s[0]); route(); } }));
+    });
+    page.appendChild(U.el('section', { class: 'panel' }, [U.el('h2', { class: 'sec-t', text: 'Apariencia' }), themeRow, soundRow]));
 
     // Copia de seguridad
     var file = U.el('input', { type: 'file', accept: 'application/json,.json', class: 'hidden-file', 'aria-hidden': 'true', tabindex: '-1' });

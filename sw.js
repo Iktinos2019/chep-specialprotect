@@ -6,7 +6,7 @@
  *   los cambios se ven al abrir la app la vez siguiente. "Más > Buscar actualización" lo fuerza.
  * Los registros del usuario no pasan por acá: están en la base local del navegador.
  */
-var CACHE = 'chep-app-v9';
+var CACHE = 'chep-app-v10';
 var SHELL = './';
 var STAMP = '__ultima-actualizacion__';
 var REFRESH_MS = 6 * 60 * 60 * 1000;
